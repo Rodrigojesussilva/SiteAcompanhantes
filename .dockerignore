@@ -1,0 +1,13 @@
+.git
+.vercel
+.env
+.env.*
+!.env.production.example
+**/node_modules
+**/dist
+**/test-results
+**/playwright-report
+**/.playwright-browsers
+**/*.tsbuildinfo
+back-end/.private-data
+back-end/data

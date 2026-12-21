@@ -1,0 +1,60 @@
+{
+  "name": "fogo-e-paixao",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node server.mjs",
+    "admin:setup": "node scripts/setup-admin.mjs",
+    "dev:mocks": "vite --config ../front-end/vite.config.ts --host 0.0.0.0",
+    "build": "tsc -b ../front-end/tsconfig.json && cross-env NODE_PATH=./node_modules vite build --config ../front-end/vite.config.ts",
+    "build:mocks": "npm run build",
+    "preview": "vite preview --config ../front-end/vite.config.ts --host 0.0.0.0 --port 4173",
+    "typecheck": "tsc -b ../front-end/tsconfig.json --pretty",
+    "lint": "oxlint ../front-end .",
+    "assets:optimize": "node ../front-end/scripts/optimize-assets.mjs",
+    "test:e2e": "playwright test --config ../front-end/playwright.config.ts",
+    "test:visual": "playwright test --config ../front-end/playwright.config.ts ../front-end/tests/visual.spec.ts",
+    "test:visual:update": "playwright test --config ../front-end/playwright.config.ts ../front-end/tests/visual.spec.ts --update-snapshots",
+    "test:e2e:report": "playwright show-report",
+    "audit:lighthouse": "npm run build && lhci autorun --config ../front-end/lighthouserc.cjs",
+    "postinstall": "msw init ../front-end/public --save",
+    "server:dev": "node --watch server.mjs",
+    "db:up": "docker compose -f docker-compose.yml up -d postgres",
+    "db:down": "docker compose -f docker-compose.yml down",
+    "db:migrate": "node migrate.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "msw": "^2.6.6",
+    "nodemailer": "^10.6.3",
+    "pg": "^8.23.1",
+    "pix-utils": "^2.8.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.14.0",
+    "@playwright/test": "^1.49.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "cross-env": "^7.0.3",
+    "oxlint": "^0.15.8",
+    "playwright": "^1.49.1",
+    "sharp": "^0.33.5",
+    "typescript": "~5.6.2",
+    "vite": "^5.4.11"
+  },
+  "msw": {
+    "workerDirectory": [
+      "../front-end/public"
+    ]
+  }
+}

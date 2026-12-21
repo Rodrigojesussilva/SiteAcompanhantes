@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm --prefix back-end ci",
+  "buildCommand": "npm --prefix back-end run build",
+  "outputDirectory": "front-end/dist",
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "${ORACLE_API_ORIGIN}/api/$1",
+      "env": ["ORACLE_API_ORIGIN"]
+    },
+    { "src": "/admin/?$", "dest": "/admin.html" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}

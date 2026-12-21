@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+!.env.production.example
+.vercel/
+front-end/node_modules/
+back-end/node_modules/
+front-end/dist/
+front-end/test-results/
+front-end/playwright-report/
+front-end/.playwright-browsers/
+back-end/.private-data/
+back-end/data/
+back-end/node_modules/.cache/
+
+.vercel
+.env*

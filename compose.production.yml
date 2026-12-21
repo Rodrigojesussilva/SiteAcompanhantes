@@ -1,0 +1,90 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fogo_paixao
+      POSTGRES_USER: fogo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no .env.production}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fogo -d fogo_paixao"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.oracle
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      API_HOST: 0.0.0.0
+      API_PORT: 4174
+      SERVE_CLIENT: "true"
+      DB_SYNC: "true"
+      DATABASE_URL: postgres://fogo:${POSTGRES_PASSWORD}@db:5432/fogo_paixao
+      DATABASE_SSL: "false"
+      DATABASE_POOL_MAX: ${DATABASE_POOL_MAX:-10}
+      TRUST_PROXY_HOPS: "1"
+      APP_ORIGIN: ${APP_ORIGIN:?Defina APP_ORIGIN com a URL publicada no Vercel}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Defina ADMIN_EMAIL}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:?Defina ADMIN_PASSWORD_HASH}
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY:?Defina DATA_ENCRYPTION_KEY}
+      IDENTITY_MEDIA_RETENTION_DAYS: ${IDENTITY_MEDIA_RETENTION_DAYS:-30}
+      PUBLIC_BUSINESS_NAME: ${PUBLIC_BUSINESS_NAME:-}
+      PUBLIC_BUSINESS_DOCUMENT: ${PUBLIC_BUSINESS_DOCUMENT:-}
+      PUBLIC_BUSINESS_ADDRESS: ${PUBLIC_BUSINESS_ADDRESS:-}
+      PUBLIC_PRIVACY_EMAIL: ${PUBLIC_PRIVACY_EMAIL:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_REQUIRE_TLS: ${SMTP_REQUIRE_TLS:-true}
+      SMTP_REJECT_UNAUTHORIZED: ${SMTP_REJECT_UNAUTHORIZED:-true}
+      MAIL_FROM: ${MAIL_FROM:-}
+      PIX_KEY: ${PIX_KEY:-}
+      PIX_MERCHANT_NAME: ${PIX_MERCHANT_NAME:-}
+      PIX_MERCHANT_CITY: ${PIX_MERCHANT_CITY:-}
+      AD_PUBLICATION_PRICE_BRL: ${AD_PUBLICATION_PRICE_BRL:-29.90}
+      AD_PUBLICATION_DISCOUNT_PERCENT: ${AD_PUBLICATION_DISCOUNT_PERCENT:-33.45}
+      AD_PUBLICATION_DISCOUNT_LABEL: ${AD_PUBLICATION_DISCOUNT_LABEL:-preco de lancamento}
+      PROFILE_HIGHLIGHT_PRICE_BRL: ${PROFILE_HIGHLIGHT_PRICE_BRL:-9.90}
+      PROFILE_HIGHLIGHT_DURATION_DAYS: ${PROFILE_HIGHLIGHT_DURATION_DAYS:-7}
+    expose:
+      - "4174"
+    networks: [internal, edge]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?Defina API_DOMAIN com um domÃ­nio DNS apontando para a VM}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [edge]
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  internal:
+    internal: true
+  edge:

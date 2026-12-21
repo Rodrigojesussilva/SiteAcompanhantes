@@ -1,0 +1,100 @@
+﻿:root{color:#fff2ed;background:#260711}
+html,body,#root{min-height:100%;background:#260711}
+body{background:linear-gradient(180deg,#320815 0%,#4c0b20 46%,#260711 100%);color:#fff2ed}
+
+/* Vermelho profundo como base das telas públicas. */
+.topbar{background:#390a19;border-color:#b5475d55}
+.site-header{background:#4b0b20}
+.site-header::after{background:linear-gradient(180deg,#410817d9 0,#5a102188 75px,#7a183800 185px,transparent 80%)}
+.site-header .nav{background:linear-gradient(180deg,#3a0818ed,#5b102699 72%,transparent);text-shadow:0 1px 8px #260711bf}
+.site-header .menu-toggle,.site-header .nav.open{background:#5b1025f5}
+.hero::before{background:linear-gradient(90deg,rgba(57,4,18,.88),rgba(91,8,31,.76) 48%,rgba(113,18,43,.55)),url('/ambiente-vermelho.jpg') center 48%/cover no-repeat}
+.art-glow{background:radial-gradient(circle,#b52e4e88 0%,#74142c44 43%,transparent 70%)}
+.hero-card{background:#67152a;border-color:#d8797966}
+.trust-strip{background:#3d0a19;border-color:#dc829044}
+.directory{background:transparent;color:#fff1ea}
+.directory::before{background:linear-gradient(180deg,rgba(93,7,27,.82),rgba(52,4,18,.9)),url('/ambiente-vermelho.jpg') center center/cover no-repeat}
+.directory .tab.selected{border-color:#e6bd76}
+.directory .results-note,.directory .listing-demo-note{color:#f7e6df}
+.profile-card{background:#fff8f5;border-color:#e8c4c3;color:#38242a}
+.profile-info{color:#38242a}
+.profile-carousel-heart{background:#741831bb;border-color:#f4c7c877}
+.profile-carousel .carousel-arrow{background-color:rgba(116,24,49,.5)}
+.profile-carousel .carousel-arrow:hover,.profile-carousel .carousel-arrow:focus-visible{background-color:rgba(116,24,49,.5)}
+.carousel-count{background:#68152dcc}
+.carousel-dots{background:#68152d99}
+.cities-section{background:linear-gradient(145deg,#4c0c20,#74172e);color:#fff1ea}
+.cities-section p{color:#edcdd0}
+.city-pills button,.city-pills a,.safety-grid article{background:#5a1026;border-color:#cb697455;color:#fff1ea}
+.safety{background:linear-gradient(125deg,#7b1732,#4a0c20 72%);color:#fff1ea}
+.safety p{color:#f0cfd1}
+.safety-link{border-color:#d3818d;color:#fff1ea}
+.ad-plans{background:radial-gradient(ellipse at 85% 10%,#8e1d3b 0%,#4a0b20 56%,#300713 100%);border-color:#d8797955;color:#fff1ea}
+.ad-plans>p,.ad-plans>small{color:#f0cfd1}
+footer{background:#260711;color:#f1d6d5}
+footer>small{color:#d6b1b2}
+.nav.open{background:#5b1025f5}
+
+/* Telas internas seguem a mesma paleta, com áreas rosadas para leitura. */
+.inner-page:not([hidden]){background:radial-gradient(ellipse at 50% 0%,#85203c 0%,#5b1027 48%,#3a091b 100%);border-color:#d9958d99;box-shadow:0 0 0 100vmax #2a0615e8,0 28px 90px #18030bcc;scrollbar-color:#c15c70 #4a0c20}
+.inner-page.login-page.profile-screen:not([hidden]){background:linear-gradient(145deg,#761831,#470b20 72%);border-color:#dfa18a}
+.screen-modal-close{background:#6c142d;color:#fff4ed;border-color:#e0a078;box-shadow:0 5px 18px #24030bb3}
+.profile-screen .profile-review-status{border-color:#dc8f7766;background:linear-gradient(120deg,#64132a,#4d0d22);color:#fff0e9}
+.profile-screen .profile-builder-card{background:#fff4f0;color:#38242a;border-color:#e1afb1}
+.city-directory button{background:#68152c;border-color:#d3818d66;color:#fff1ea}
+.city-directory a{background:#68152c;border-color:#d3818d66;color:#fff1ea}
+.city-directory button small{color:#ecc9ca}
+
+/* Todos os modais ganham fundo vinho, moldura quente e contraste claro. */
+.modal-backdrop,.age-overlay{background:radial-gradient(ellipse at 50% 15%,#8e1d3d88,transparent 60%),#250610eF;backdrop-filter:blur(8px)}
+.age-dialog,.profile-modal,.contact-modal,.report-modal,.verification-modal,.activation-card{background:linear-gradient(145deg,#761831,#4a0b20 72%,#360817);color:#fff2ed;border:1px solid #dfa18a;box-shadow:0 30px 100px #18030bcc,0 0 0 5px #fff1e90d}
+.age-dialog h2,.profile-modal h2,.detail-content h2,.contact-modal h2,.report-modal h2,.verification-modal>h2,.activation-card h1{color:#fff4ed}
+.age-dialog p,.profile-modal p,.detail-content>p,.contact-modal-location,.contact-modal-note,.report-modal>p,.report-modal .ad-form label,.report-modal .ad-form>small,.verification-modal>p,.verification-modal>small,.activation-card>p,.activation-card>small{color:#f0d2d1}
+.age-dialog>small,.contact-modal .eyebrow,.detail-content>.eyebrow{color:#f1c77f}
+.age-dialog>button,.age-dialog .announce,.profile-modal .announce,.contact-modal-actions .contact-call-action{background:#b3294c;color:#fff;border-color:#e0a078}
+.age-dialog>button:hover,.contact-modal-actions .contact-call-action:hover{background:#d03c5e}
+.age-dialog>a{color:#f1d5d1}
+.modal-close,.contact-modal>.modal-close,.advertiser-detail-modal>.modal-close,.report-modal>.modal-close{background:#fff1eb;color:#6b1730;border:1px solid #e5b3a1}
+.profile-detail-backdrop{background:radial-gradient(ellipse at 15% 10%,#b12b4c66,transparent 42%),#280610eF}
+.advertiser-detail-modal{background:linear-gradient(145deg,#70162f,#440b20 76%);border-color:#d9958d;box-shadow:0 35px 110px #18030bcc,0 0 0 5px #fff1e912}
+.advertiser-detail-modal .detail-gallery{background:linear-gradient(160deg,#8a1c3a,#561027);border-color:#c76675}
+.detail-gallery img,.detail-gallery img:first-child{border-color:#f6d5ca;box-shadow:0 10px 28px #21040e77}
+.advertiser-detail-modal .detail-content{color:#fff2ed}
+.detail-content h3{color:#fff0e9;border-color:#d0838b66}
+.detail-content>p:nth-of-type(2),.detail-content>p:nth-of-type(3),.detail-content>p:nth-of-type(4){color:#f0d2d1}
+.detail-content>p:nth-of-type(3){background:#68152d;border-color:#d7868d66}
+.detail-content h3:before{background:linear-gradient(#ed7890,#f1c77f)}
+.detail-service-list span,.detail-content>a{background:#68152d;border-color:#d7868d66;color:#fff0e9}
+.detail-content .contact-note{background:#5e1128;border-color:#e58b82;color:#f0d2d1}
+.detail-content .profile-report-trigger{border-color:#dc8290;color:#fff1ea}
+.detail-content .profile-report-trigger:hover{background:#b3294c;color:#fff}
+.contact-modal-icon{background:#a22542;color:#fff0e9;border:1px solid #e1988e}
+.report-modal .form-eyebrow,.verification-modal .form-eyebrow{color:#f1c77f}
+.contact-phone-display{background:#fff4f0;border-color:#e2b7b2;color:#38242a}
+.contact-phone-display small{color:#80616a}
+.contact-phone-display strong{color:#4b1025}
+.contact-modal-actions .contact-whatsapp-action{background:#fff3ef;border-color:#e4a0a2;color:#8b1b38}
+.contact-unavailable{background:#64142b;border-left-color:#efb27d}
+.contact-unavailable strong,.contact-unavailable p{color:#fff0e9}
+.report-modal .ad-form select,.report-modal .ad-form textarea,.verification-modal input:not([type=checkbox]),.verification-modal select{background:#fff6f2;color:#38242a;border-color:#d88791}
+.report-target-note,.verification-step,.verification-modal .privacy-consent{background:#5c1128;border-color:#cf7481;color:#fff0e9}
+.verification-step-heading strong,.verification-step-heading small{color:#fff0e9}
+.verification-step video,.verification-step .selfie-capture{background:#38091b;border-color:#d88791}
+.verification-step .camera-placeholder{background:#68152d;border-color:#d88791;color:#f6dadd}
+.verification-privacy-note{background:#68152d;border-left-color:#efb27d;color:#f6dadd}
+.verification-modal .privacy-consent{color:#f6dadd}
+.activation-card h1 em{color:#f1c77f}
+.toast{background:#761831;color:#fff3ed;border:1px solid #d9958d;box-shadow:0 8px 28px #18030bcc}
+
+/* Mantém os campos e cartões de edição legíveis sem criar blocos pretos. */
+.profile-builder-card,.ad-form{background:#fff5f1;color:#38242a;border-color:#e2b8b7}
+.profile-builder-card h2,.profile-builder-card h3,.profile-builder-card legend,.profile-builder-card label,.ad-form h2,.ad-form label{color:#4c2731}
+.profile-review-feedback,.profile-completion,.advertiser-performance{background:#fff2ef;border-color:#d98b91;color:#4c2731}
+.profile-review-feedback p,.profile-completion p,.advertiser-performance>small{color:#73515a}
+.profile-choice-group,.profile-services{background:#fff8f5;border-color:#ddb5b4}
+.profile-choice-group legend,.profile-services legend,.profile-choice-group label,.profile-travel,.profile-services label{color:#562a35}
+.profile-photo-grid figure{background:#5e1128}
+
+@media(max-width:850px){.site-header .nav{background:#5b1025f5}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+

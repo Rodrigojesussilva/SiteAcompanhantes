@@ -1,0 +1,6 @@
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+reports/lighthouse/
+public/mockServiceWorker.js

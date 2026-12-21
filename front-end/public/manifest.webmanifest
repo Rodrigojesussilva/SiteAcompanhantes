@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Fogo & Paixão",
+  "short_name": "Fogo & Paixão",
+  "description": "Encontre anúncios independentes por cidade.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#100e0f",
+  "theme_color": "#100e0f",
+  "icons": [
+    {
+      "src": "/brand-symbol.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fogo-paixao-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fogo_paixao
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - fogo_paixao_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d fogo_paixao"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  fogo_paixao_postgres:
