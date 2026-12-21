@@ -299,7 +299,18 @@ function App() {
     void startVipCheckout(profile)
   }, [visitorAgeVerified, pendingVipProfile])
 
-  useEffect(() => { getPublicBillingConfig().then(setBillingConfig).catch(() => undefined) }, [])
+  useEffect(() => {
+    getPublicBillingConfig().then(config => {
+      if (
+        Number.isFinite(config?.basePriceBrl) &&
+        Number.isFinite(config?.freePublications) &&
+        Number.isFinite(config?.campaignDiscountPercent) &&
+        typeof config?.campaignDiscountLabel === 'string' &&
+        typeof config?.chargesEnabled === 'boolean' &&
+        Number.isFinite(config?.effectivePriceBrl)
+      ) setBillingConfig(config)
+    }).catch(() => undefined)
+  }, [])
   useEffect(() => { getPublicLegalContact().then(setLegalContact).catch(() => undefined) }, [])
   useEffect(() => {
     const legalDocument = screen === 'privacidade' || screen === 'termos'
